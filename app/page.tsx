@@ -4,7 +4,7 @@ import { DiscordLogo, GitHubLogo, Mark } from "@/components/Mark";
 import { Motion } from "@/components/Motion";
 import { OnlineBoard } from "@/components/OnlineBoard";
 import { OnlineLine } from "@/components/OnlineNow";
-import { DISCORD_URL, INSTALL_GUIDE_URL, LINUX_GUIDE_URL, MACOS_GUIDE_URL, RELEASES_URL, REPO_URL, SITE_URL, SYSTEMS, type System } from "@/lib/config";
+import { DISCORD_URL, INSTALL_GUIDE_URL, LINUX_GUIDE_URL, MACOS_GUIDE_URL, REPO_URL, SITE_URL, SYSTEMS, type System } from "@/lib/config";
 import { meta } from "@/lib/meta";
 import type { MarkName } from "@/lib/marks";
 
@@ -98,7 +98,7 @@ export default function Home() {
         <div className="block last">
           <a className="play go" href={ready[0].files[0].url} rel="noopener"><Mark name="get" /><span>Download for {ready[0].name}</span></a>
           <a className="slab dark half" href={INSTALL_GUIDE_URL} rel="noopener"><Mark name="page" /><span>Install guide</span></a>
-          <a className="slab dark half" href={RELEASES_URL} rel="noopener"><Mark name="news" /><span>All releases</span></a>
+          <a className="slab dark half" href="/changelog/"><Mark name="news" /><span>What&apos;s new</span></a>
         </div>
       </section>
       <Motion />

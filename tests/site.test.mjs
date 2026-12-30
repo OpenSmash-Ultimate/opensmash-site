@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
 const OUT = new URL("../out/", import.meta.url), text = (p) => readFileSync(new URL(p, OUT), "utf8");
-const PAGES = { "": 1, "gmpleaderboard/": 1, "competitive/": 1, "privacy/": 1, "terms/": 1, "account/": 0, "leaderboard/gsp/": 0, "auth/callback/": 0 };
+const PAGES = { "": 1, "gmpleaderboard/": 1, "competitive/": 1, "changelog/": 1, "privacy/": 1, "terms/": 1, "account/": 0, "leaderboard/gsp/": 0, "auth/callback/": 0 };
 const html = Object.fromEntries(Object.keys(PAGES).map((p) => [p, text(p + "index.html")]));
 html["404"] = text("404.html");
 const moved = text("leaderboard/index.html");
@@ -55,6 +55,20 @@ test("few files: at most 3 scripts and 1 style sheet for a page, nothing preload
     assert.ok(js.size <= 3, page + " " + [...js]); assert.equal(h.match(/rel="stylesheet"/g).length, 1, page);
     assert.ok(!/rel="(prefetch|modulepreload)"/.test(h), page);
   }
+});
+test("changelog starts with the current version, has no pre-releases, and links to GitHub releases", async () => {
+  const { CURRENT_VERSION, RELEASES_URL } = await import("../lib/config.ts");
+  const { CHANGELOG } = await import("../lib/changelog.ts");
+  assert.ok(CHANGELOG.length >= 2);
+  assert.equal(CHANGELOG[0].version, CURRENT_VERSION, "CHANGELOG[0].version must match CURRENT_VERSION in lib/config.ts");
+  const seen = new Set();
+  for (const e of CHANGELOG) {
+    assert.ok(!seen.has(e.version), `duplicate version ${e.version}`); seen.add(e.version);
+    assert.doesNotMatch(e.version + " " + e.tag, /(alpha|beta|rc|pre|test)/i);
+    assert.ok(e.date && e.highlights.length >= 2, e.version);
+  }
+  assert.ok(html["changelog/"].includes(`href="${RELEASES_URL}"`), "changelog links to all releases on GitHub");
+  assert.ok(html[""].includes('href="/changelog/"'), "home links to /changelog/");
 });
 test("no key, home folder or e-mail in what is published", () => {
   const walk = (d) => readdirSync(new URL(d, OUT)).flatMap((n) => (statSync(new URL(d + n, OUT)).isDirectory() ? walk(d + n + "/") : [d + n]));

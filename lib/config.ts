@@ -3,6 +3,7 @@
 /** Where the site lives, with the last slash. The sign-in comes back to SITE_URL + "auth/callback/": that address must be
     registered with the accounts service, and the two change together. */
 export const SITE_URL = "https://opensmashultimate.com/";
+export const CURRENT_VERSION = "0.6.4";
 /** Build target: "vercel" (default) or "pages" (GitHub Pages: adds CSP meta tag and names GitHub Pages in Privacy). */
 export const DEPLOY_TARGET: "vercel" | "pages" = process.env.NEXT_PUBLIC_DEPLOY_TARGET === "pages" ? "pages" : "vercel";
 export const HOST_NAME = DEPLOY_TARGET === "pages" ? "GitHub Pages" : "Vercel";

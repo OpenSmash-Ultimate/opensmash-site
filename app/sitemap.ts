@@ -2,5 +2,5 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "gmpleaderboard/", "competitive/", "privacy/", "terms/"].map((p) => ({ url: SITE_URL + p }));
+  return ["", "gmpleaderboard/", "competitive/", "changelog/", "privacy/", "terms/"].map((p) => ({ url: SITE_URL + p }));
 }

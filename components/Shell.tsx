@@ -5,7 +5,7 @@ import { AccountChip } from "./AccountChip";
 import { DiscordLogo, Emblem, GitHubLogo, Logo, Mark } from "./Mark";
 import { MenuNav } from "./MenuNav";
 
-export type Page = "home" | "mastery" | "competitive" | "account" | "other";
+export type Page = "home" | "mastery" | "competitive" | "changelog" | "account" | "other";
 export type Colour = "orange" | "red" | "blue" | "pink" | "teal" | "violet" | "yellow";
 
 /* Plain links, not next/link: a page here is one small file, and next/link would ask the host for more than one. */
@@ -16,8 +16,8 @@ const NAV: { href: string; name: string; mark: MarkName; page?: Page; c: Colour 
   { href: "/competitive/", name: "Competitive", mark: "arena", page: "competitive", c: "red" },
 ];
 const FOOT: [string, string][] = [
-  [REPO_URL, "GitHub"], [INSTALL_GUIDE_URL, "Install guide"], [ONLINE_GUIDE_URL, "Online guide"], [RELEASES_URL, "Releases"],
-  [ISSUES_URL, "Issues"], [DISCORD_URL, "Discord"], ["/privacy/", "Privacy"], ["/terms/", "Terms"],
+  [REPO_URL, "GitHub"], [INSTALL_GUIDE_URL, "Install guide"], [ONLINE_GUIDE_URL, "Online guide"], ["/changelog/", "Changelog"],
+  [RELEASES_URL, "Releases"], [ISSUES_URL, "Issues"], [DISCORD_URL, "Discord"], ["/privacy/", "Privacy"], ["/terms/", "Terms"],
 ];
 
 export function Shell({ page, children }: { page: Page; children: ReactNode }) {
