@@ -1,0 +1,36 @@
+name: Live data
+
+# OFF until the repository variable LIVE_DATA is "on" (Settings > Secrets and variables > Actions > Variables).
+# Writes the lobbies' counts to status.json on the `data` branch, which the site reads from raw.githubusercontent.com: after
+# turning it on, point DATA_BASE in lib/config.ts to this repository.
+# With the variable GSP_ARCHIVE also "on" the frozen GSP list is copied there once (players' names and Discord pictures).
+# It needs no secret. One run lasts almost six hours and starts the next one, as GitHub's own clock often skips; the hourly
+# start is for when that chain breaks, and waits while a run is going on.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # (the `data` branch)
+  actions: write    # (to start the next run)
+
+concurrency:
+  group: live-data
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    if: vars.LIVE_DATA == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/live-data.sh
+        env:
+          GSP_ARCHIVE: ${{ vars.GSP_ARCHIVE }}
+          GSP_ARCHIVE_FROM: https://raw.githubusercontent.com/Denkishi/opensmash-site/data/gsp_archive.json
+      - if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live-data.yml --ref "${{ github.event.repository.default_branch }}" --repo "${{ github.repository }}"
