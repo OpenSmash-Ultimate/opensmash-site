@@ -100,7 +100,9 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
 .hero { position: relative; z-index: 1; min-height: calc(100svh - var(--header) + 10px); display: grid; align-items: center; padding: calc(var(--rise) * .36 + 16px) var(--side) 64px; }
 .slope { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 30px; align-items: center; rotate: var(--tilt); }
 .slope .block { position: relative; z-index: 1; container-type: inline-size; }
-.hero .seam { position: absolute; inset: auto -5vw 0; margin: 0; padding: 14px calc(5vw + var(--side)); translate: 0 50%; rotate: var(--tilt); }
+.hero .seam { position: absolute; inset: auto -5vw 0; margin: 0; padding: 14px calc(5vw + var(--side)); translate: 0 50%; rotate: var(--tilt);
+  /* the edges fade over a pixel and a half: a flat colour that ends with the box is drawn in steps when a browser turns the bar as a layer of its own */
+  background: linear-gradient(transparent, rgb(255 246 230) 1.5px calc(100% - 1.5px), transparent); }
 .big { margin-bottom: 6px; font-size: 13.5cqi; line-height: 1.08; }
 .big > span:not(.sr) { white-space: nowrap; }
 .play { min-height: clamp(116px, 18.5vh, 180px); gap: .45em; font-size: clamp(30px, 11.4cqi, 76px); line-height: 1; }
